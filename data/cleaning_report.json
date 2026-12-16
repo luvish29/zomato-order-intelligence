@@ -1,0 +1,40 @@
+{
+    "original_rows": 12400,
+    "exact_duplicate_rows_removed": 400,
+    "cleaned_rows": 12000,
+    "remaining_duplicate_order_ids": 0,
+    "anomaly_rows_labelled": 120,
+    "missing_values_after_cleaning": {
+        "items": 25,
+        "distance_km": 495,
+        "prep_time_min": 360,
+        "rider_load": 360,
+        "weather": 240
+    },
+    "cleaned_columns": [
+        "order_id",
+        "customer_id",
+        "restaurant_id",
+        "order_ts",
+        "city",
+        "items",
+        "order_value_inr",
+        "distance_km",
+        "prep_time_min",
+        "rider_load",
+        "weather",
+        "payment_mode",
+        "promo_used",
+        "delivery_time_min",
+        "cancelled",
+        "refund_issued",
+        "items_was_missing",
+        "order_value_inr_was_missing",
+        "distance_km_was_missing",
+        "prep_time_min_was_missing",
+        "rider_load_was_missing",
+        "delivery_time_min_was_missing",
+        "weather_was_missing",
+        "is_anomaly"
+    ]
+}

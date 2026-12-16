@@ -1,0 +1,21 @@
+
+ZOMATO ORDER INTELLIGENCE - EDA REPORT
+
+Total orders: 12000
+Completed orders: 11216
+Cancelled orders: 784
+Cancellation rate: 6.53%
+
+Total revenue: Rs. 11,371,987.00
+Average order value: Rs. 1013.91
+Average delivery time: 53.21 minutes
+
+CITY-WISE PERFORMANCE
+
+           orders    revenue  average_delivery_time
+city                                               
+Mumbai       2456  2729294.0                  53.26
+Pune         2281  2322564.0                  53.61
+Delhi        2187  2288611.0                  53.00
+Bengaluru    2259  2248548.0                  53.32
+Hyderabad    2033  1782970.0                  52.79
