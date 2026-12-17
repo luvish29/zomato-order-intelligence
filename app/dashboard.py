@@ -3,10 +3,12 @@ from pathlib import Path
 
 import pandas as pd
 import streamlit as st
+import joblib
 
 # Project paths
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_PATH = BASE_DIR / "data" / "engineered_orders.csv"
+DELIVERY_MODEL_PATH = BASE_DIR / "models" / "delivery_time_model.joblib"
 
 st.set_page_config(
     page_title="Zomato Order Intelligence",
@@ -115,7 +117,52 @@ if "is_anomaly" in df.columns:
     st.write(f"Anomaly records in selected data: {len(anomalies):,}")
     if not anomalies.empty:
         st.dataframe(anomalies.head(100), use_container_width=True)
+# Delivery Time Prediction
+st.divider()
+st.subheader("Delivery Time Prediction")
 
+if DELIVERY_MODEL_PATH.exists():
+    delivery_model = joblib.load(DELIVERY_MODEL_PATH)
+
+    if "order_id" in df.columns:
+        order_ids = df["order_id"].dropna().unique().tolist()
+
+        if order_ids:
+            selected_order = st.selectbox(
+                "Select an order",
+                order_ids,
+                key="delivery_prediction_order"
+            )
+
+            order_row = df[df["order_id"] == selected_order].iloc[[0]]
+
+            feature_columns = list(delivery_model.feature_names_in_)
+            prediction_input = order_row.reindex(
+                columns=feature_columns
+            )
+
+            if prediction_input.isnull().all(axis=1).iloc[0]:
+                st.warning("No usable features available for this order.")
+            else:
+                predicted_time = delivery_model.predict(
+                    prediction_input
+                )[0]
+
+                col1, col2 = st.columns(2)
+
+                col1.metric(
+                    "Predicted Delivery Time",
+                    f"{predicted_time:.1f} min"
+                )
+
+                if "delivery_time_min" in order_row.columns:
+                    actual_time = order_row["delivery_time_min"].iloc[0]
+                    col2.metric(
+                        "Actual Delivery Time",
+                        f"{actual_time:.1f} min"
+                    )
+else:
+    st.warning("Delivery-time model not found.")
 st.subheader("Order Data Preview")
 st.dataframe(df.head(100), use_container_width=True)
 

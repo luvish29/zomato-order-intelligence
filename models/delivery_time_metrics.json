@@ -1,0 +1,7 @@
+{
+    "mae_minutes": 4.049964466058825,
+    "rmse_minutes": 5.428839520696963,
+    "r2_score": 0.864243405979553,
+    "training_records": 9600,
+    "testing_records": 2400
+}
