@@ -1,0 +1,7 @@
+{
+    "roc_auc": 1.0,
+    "pr_auc": 1.0,
+    "training_records": 9600,
+    "testing_records": 2400,
+    "anomaly_records": 120
+}
