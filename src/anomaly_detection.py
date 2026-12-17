@@ -31,12 +31,15 @@ target = "is_anomaly"
 if target not in df.columns:
     raise ValueError("is_anomaly column is missing.")
 
-# 3. Remove identifiers and target from features
+# 3. Remove identifiers, target, and outcome fields
 excluded = [
     "order_id",
     "customer_id",
     "restaurant_id",
-    target
+    "is_anomaly",
+    "cancelled",
+    "delivery_time_min",
+    "refund_issued"
 ]
 
 X = df.drop(columns=excluded, errors="ignore")
