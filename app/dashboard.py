@@ -29,6 +29,10 @@ if not DATA_PATH.exists():
 
 df = load_data()
 
+# Standardize city column name
+if "city" not in df.columns and "city_x" in df.columns:
+    df = df.rename(columns={"city_x": "city"})
+
 # Convert important columns safely
 for col in ["order_value_inr", "delivery_time_min", "cancelled", "is_anomaly"]:
     if col in df.columns:
@@ -37,7 +41,9 @@ for col in ["order_value_inr", "delivery_time_min", "cancelled", "is_anomaly"]:
 # Sidebar filters
 st.sidebar.header("Filters")
 
-if "city" in df.columns:
+city_column = "city" if "city" in df.columns else "city_x"
+
+if city_column in df.columns:
     cities = sorted(df["city"].dropna().astype(str).unique())
     selected_cities = st.sidebar.multiselect(
         "Select city",
@@ -91,6 +97,41 @@ if "city" in df.columns:
 if "meal_period" in df.columns:
     st.subheader("Orders by Meal Period")
     st.bar_chart(df["meal_period"].value_counts())
+
+# Cancellation Analysis
+if "cancelled" in df.columns:
+    st.divider()
+    st.header("Cancellation Analysis")
+
+    col1, col2 = st.columns(2)
+
+    # Cancellation rate by city
+    if "city" in df.columns:
+        with col1:
+            st.subheader("Cancellation Rate by City")
+
+            city_cancellations = (
+                df.groupby(city_column)["cancelled"]
+                .mean()
+                .mul(100)
+                .sort_values(ascending=False)
+            )
+
+            st.bar_chart(city_cancellations)
+
+    # Cancellation rate by meal period
+    if "meal_period" in df.columns:
+        with col2:
+            st.subheader("Cancellation Rate by Meal Period")
+
+            meal_cancellations = (
+                df.groupby("meal_period")["cancelled"]
+                .mean()
+                .mul(100)
+                .sort_values(ascending=False)
+            )
+
+            st.bar_chart(meal_cancellations)
 
 # Delivery time analysis
 if "delivery_time_min" in df.columns:
