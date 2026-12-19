@@ -1,0 +1,45 @@
+{
+    "model_sizes_mb": {
+        "customer_segmentation.joblib": 0.01,
+        "neural_network_preprocessor.joblib": 0.01,
+        "neural_network_challenger.pt": 0.06,
+        "delivery_time_model.joblib": 20.4,
+        "delivery_time_model_compressed.joblib": 20.89,
+        "ticket_triage_model.joblib": 0.03,
+        "cancellation_model.joblib": 0.01,
+        "anomaly_model.joblib": 0.82
+    },
+    "data_integrity": {
+        "train_rows": 9568,
+        "test_rows": 2392,
+        "train_order_ids_unique": true,
+        "test_order_ids_unique": true,
+        "train_test_overlap": 0
+    },
+    "feature_drift_psi": {
+        "items": 0.00242105948907496,
+        "order_value_inr": 0.0027788261729207345,
+        "distance_km": 0.0029126453973587763,
+        "prep_time_min": 0.0048458599047995436,
+        "rider_load": 0.0015169811162274816,
+        "delivery_time_min": 0.005905312850067431
+    },
+    "fairness_monitoring": {
+        "predicted_cancellation_rate_by_city": {
+            "Bengaluru": 0.2979253112033195,
+            "Delhi": 0.24091695501730104,
+            "Hyderabad": 0.26910606762389994,
+            "Mumbai": 0.33093797276853254,
+            "Pune": 0.30882956878850104
+        },
+        "max_city_rate_gap": 0.0900210177512315,
+        "interpretation": "Descriptive proxy-group monitoring only. Differences require investigation and do not establish bias."
+    },
+    "release_gates": {
+        "model_files_under_25mb": true,
+        "train_test_ids_do_not_overlap": true,
+        "train_test_ids_unique": true,
+        "api_prediction_tests": "Passed separately in Docker"
+    },
+    "all_automated_gates_pass": true
+}

@@ -7,3 +7,7 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 models/*.joblib
+
+# Generated vector database and API logs
+chroma_db/
+reports/api_requests.log
