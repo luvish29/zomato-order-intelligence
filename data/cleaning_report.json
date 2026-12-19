@@ -1,15 +1,14 @@
 {
     "original_rows": 12400,
     "exact_duplicate_rows_removed": 400,
-    "cleaned_rows": 12000,
+    "cleaned_rows": 11960,
     "remaining_duplicate_order_ids": 0,
     "anomaly_rows_labelled": 120,
     "missing_values_after_cleaning": {
-        "items": 25,
-        "distance_km": 495,
+        "distance_km": 479,
         "prep_time_min": 360,
-        "rider_load": 360,
-        "weather": 240
+        "rider_load": 359,
+        "weather": 239
     },
     "cleaned_columns": [
         "order_id",

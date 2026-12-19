@@ -1,0 +1,7 @@
+,items,order_value_inr,distance_km,prep_time_min,rider_load,delivery_time_min
+items,1.0,0.88,0.004,0.006,-0.004,0.009
+order_value_inr,0.88,1.0,0.003,0.017,-0.0,0.014
+distance_km,0.004,0.003,1.0,-0.008,0.013,0.799
+prep_time_min,0.006,0.017,-0.008,1.0,-0.006,0.365
+rider_load,-0.004,-0.0,0.013,-0.006,1.0,0.189
+delivery_time_min,0.009,0.014,0.799,0.365,0.189,1.0

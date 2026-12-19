@@ -70,11 +70,19 @@ numeric_columns = [
 for column in numeric_columns:
     orders[column] = pd.to_numeric(orders[column], errors="coerce")
 
-# 6. Mark impossible values as missing
+# 6. Remove impossible records
+impossible_mask = (
+    (orders["items"] <= 0) |
+    (orders["distance_km"] < 0)
+)
+
+impossible_rows_removed = int(impossible_mask.sum())
+orders = orders.loc[~impossible_mask].copy()
+
+# Mark other invalid numeric values as missing
 invalid_rules = {
-    "items": orders["items"] <= 0,
     "order_value_inr": orders["order_value_inr"] <= 0,
-    "distance_km": orders["distance_km"] <= 0,
+    "distance_km": orders["distance_km"] == 0,
     "prep_time_min": orders["prep_time_min"] <= 0,
     "rider_load": orders["rider_load"] < 0,
     "delivery_time_min": orders["delivery_time_min"] <= 0
@@ -82,7 +90,6 @@ invalid_rules = {
 
 for column, invalid_mask in invalid_rules.items():
     orders.loc[invalid_mask, column] = pd.NA
-
 # 7. Clean weather categories
 orders["weather"] = (
     orders["weather"]

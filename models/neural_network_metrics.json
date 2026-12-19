@@ -1,0 +1,12 @@
+{
+    "model": "PyTorch ETA Neural Network",
+    "training_rows": 8132,
+    "validation_rows": 1436,
+    "testing_rows": 2392,
+    "device": "mps",
+    "epochs_completed": 200,
+    "best_validation_loss": 0.11399203538894653,
+    "mae": 3.640672445297241,
+    "rmse": 4.841728723930411,
+    "r2": 0.8942766785621643
+}

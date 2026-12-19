@@ -1,0 +1,44 @@
+[
+    {
+        "training_rows": 9568,
+        "outlier_detection": {
+            "items": {
+                "lower_bound": -2.5,
+                "upper_bound": 9.5,
+                "outlier_count": 95
+            },
+            "order_value_inr": {
+                "lower_bound": -584.5,
+                "upper_bound": 2051.5,
+                "outlier_count": 126
+            },
+            "distance_km": {
+                "lower_bound": -3.0,
+                "upper_bound": 10.68,
+                "outlier_count": 262
+            },
+            "prep_time_min": {
+                "lower_bound": 1.55,
+                "upper_bound": 34.75,
+                "outlier_count": 39
+            },
+            "rider_load": {
+                "lower_bound": -2.0,
+                "upper_bound": 6.0,
+                "outlier_count": 42
+            },
+            "delivery_time_min": {
+                "lower_bound": 16.05,
+                "upper_bound": 90.05,
+                "outlier_count": 197
+            }
+        },
+        "distance_delivery_pearson_r": 0.7989,
+        "distance_delivery_p_value": 0.0,
+        "mann_whitney_u_statistic": 1855623.0,
+        "mann_whitney_p_value": 3.506084766673482e-47,
+        "chi_square_statistic": 4.685729865705722,
+        "chi_square_p_value": 0.3210890663073134,
+        "chi_square_degrees_of_freedom": 4
+    }
+]
