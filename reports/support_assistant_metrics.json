@@ -1,0 +1,72 @@
+{
+    "ticket_triage": {
+        "training_tickets": 480,
+        "testing_tickets": 120,
+        "accuracy": 1.0,
+        "classification_report": {
+            "account": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 19.0
+            },
+            "delivery_delay": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 19.0
+            },
+            "food_quality": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 19.0
+            },
+            "payment_failure": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 21.0
+            },
+            "refund": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 20.0
+            },
+            "wrong_item": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 22.0
+            },
+            "accuracy": 1.0,
+            "macro avg": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 120.0
+            },
+            "weighted avg": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 120.0
+            }
+        }
+    },
+    "knowledge_base": {
+        "documents_indexed": 18,
+        "chromadb_collection": "zomato_help_center"
+    },
+    "rag_evaluation": {
+        "golden_questions": 16,
+        "retrieval_accuracy": 0.625,
+        "grounded_answer_rate": 0.875
+    },
+    "guardrails": [
+        "Answers use retrieved help-center policy text.",
+        "Weak retrieval returns a support-contact fallback.",
+        "The assistant does not invent refund promises or policy details."
+    ]
+}
