@@ -204,6 +204,50 @@ if DELIVERY_MODEL_PATH.exists():
                     )
 else:
     st.warning("Delivery-time model not found.")
+# Customer Support Insights
+st.divider()
+st.header("Customer Support Insights")
+
+TICKETS_PATH = BASE_DIR / "data" / "tickets.csv"
+INTERACTIONS_PATH = BASE_DIR / "data" / "interactions.csv"
+HELP_CENTER_PATH = BASE_DIR / "data" / "help_center.json"
+
+if TICKETS_PATH.exists() and INTERACTIONS_PATH.exists() and HELP_CENTER_PATH.exists():
+
+    tickets_df = pd.read_csv(TICKETS_PATH)
+    interactions_df = pd.read_csv(INTERACTIONS_PATH)
+
+    import json
+
+    with open(HELP_CENTER_PATH, "r", encoding="utf-8") as file:
+        help_docs = json.load(file)
+
+    support_col1, support_col2, support_col3 = st.columns(3)
+
+    support_col1.metric("Total Support Tickets", f"{len(tickets_df):,}")
+    support_col2.metric(
+        "Average Customer Rating",
+        f"{interactions_df['rating'].mean():.2f}/5"
+    )
+    support_col3.metric("Help Centre Documents", len(help_docs))
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        st.subheader("Support Tickets by Category")
+        category_counts = tickets_df["category"].value_counts()
+        st.bar_chart(category_counts)
+
+    with col2:
+        st.subheader("Customer Rating Distribution")
+        rating_counts = interactions_df["rating"].value_counts().sort_index()
+        st.bar_chart(rating_counts)
+
+    st.subheader("Recent Support Tickets")
+    st.dataframe(tickets_df.head(20), use_container_width=True)
+
+else:
+    st.warning("Customer support data files are missing.")
 st.subheader("Order Data Preview")
 st.dataframe(df.head(100), use_container_width=True)
 
