@@ -1,0 +1,32 @@
+ZOMATO ORDER INTELLIGENCE - CUSTOMER SUPPORT ANALYSIS
+=======================================================
+Total support tickets: 600
+Total customer interactions: 19694
+Average customer rating: 2.94/5
+Help centre documents: 18
+
+Ticket categories:
+category
+wrong_item         109
+payment_failure    103
+refund             101
+account             97
+delivery_delay      96
+food_quality        94
+
+Top support keywords:
+very: 138
+please: 137
+time: 120
+help: 117
+disappointed: 101
+third: 97
+placed: 96
+yesterday: 96
+food: 93
+urgent: 71
+refund: 65
+missing: 49
+received: 46
+but: 46
+account: 45
