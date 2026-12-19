@@ -1,0 +1,37 @@
+{
+    "customer_segmentation": {
+        "customers": 1800,
+        "number_of_segments": 4,
+        "pca_explained_variance_ratio": [
+            0.5341052932218319,
+            0.40457349590366415
+        ],
+        "pca_total_explained_variance": 0.938678789125496
+    },
+    "anomaly_detection": [
+        {
+            "method": "Isolation Forest",
+            "roc_auc": 0.9997191722972972,
+            "average_precision": 0.9814345863234434,
+            "detected_anomalies": 120
+        },
+        {
+            "method": "Local Outlier Factor",
+            "roc_auc": 0.3402125563063063,
+            "average_precision": 0.007099625145020834,
+            "detected_anomalies": 120
+        },
+        {
+            "method": "One-Class SVM",
+            "roc_auc": 0.9633023648648649,
+            "average_precision": 0.39520658481239973,
+            "detected_anomalies": 134
+        }
+    ],
+    "recommendation_system": {
+        "users": 2996,
+        "restaurants": 80,
+        "interactions": 19694,
+        "recommendations_generated": 14980
+    }
+}
