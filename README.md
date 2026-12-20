@@ -86,6 +86,17 @@ The system focuses on extracting useful business insights, predicting delivery p
 - Evaluated population stability using PSI.
 - Checked API health and model loading.
 
+### API Endpoints
+
+The FastAPI application provides six endpoints:
+
+1. **GET /** – API welcome and basic information.
+2. **GET /health** – API health and model-loading status.
+3. **POST /predict/eta** – Predict delivery time for an order.
+4. **POST /predict/cancellation** – Predict order cancellation probability.
+5. **GET /models/status** – Check model loading status and feature counts.
+6. **POST /predict/eta/batch** – Predict delivery times for multiple orders in one request.
+
 ## 4. Model Performance
 
 ### ETA Prediction
