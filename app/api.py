@@ -55,6 +55,13 @@ class PredictionInput(BaseModel):
         ...,
         description="Feature names and values required by the prediction model"
     )
+class BatchPredictionInput(BaseModel):
+    orders: list[PredictionInput] = Field(
+        ...,
+        min_length=1,
+        max_length=100,
+        description="List of orders for batch ETA prediction"
+    )
 
 
 @app.middleware("http")
@@ -142,6 +149,66 @@ def predict_cancellation(request: PredictionInput):
         return {
             "cancellation_prediction": prediction,
             "cancellation_probability": round(probability, 4)
+        }
+    except HTTPException:
+        raise
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+
+
+@app.get("/models/status")
+def models_status():
+    return {
+        "eta_model": {
+            "loaded": eta_model is not None,
+            "feature_count": len(eta_features)
+        },
+        "cancellation_model": {
+            "loaded": cancellation_model is not None,
+            "feature_count": len(cancellation_features)
+        }
+    }
+
+
+@app.post("/predict/eta/batch")
+def predict_eta_batch(request: BatchPredictionInput):
+    try:
+        rows = []
+
+        for index, order in enumerate(request.orders):
+            missing = [
+                feature for feature in eta_features
+                if feature not in order.features
+            ]
+
+            if missing:
+                raise HTTPException(
+                    status_code=422,
+                    detail={
+                        "order_index": index,
+                        "missing_features": missing
+                    }
+                )
+
+            rows.append({
+                feature: order.features[feature]
+                for feature in eta_features
+            })
+
+        data = pd.DataFrame(rows)
+        predictions = eta_model.predict(data)
+
+        return {
+            "total_orders": len(request.orders),
+            "predictions": [
+                {
+                    "order_index": index,
+                    "predicted_delivery_time_minutes": round(
+                        float(prediction), 2
+                    )
+                }
+                for index, prediction in enumerate(predictions)
+            ]
         }
 
     except HTTPException:
